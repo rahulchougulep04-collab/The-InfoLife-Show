@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Info Life Show — Daily Platform, Study &amp; Culture</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #ffffff;
+      --muted: #475569;
+      --text: #0f172a;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --border: #e2e8f0;
+      --soft: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--soft);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header & Navbar */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1d4ed8 100%);
+      color: #fff;
+      padding-bottom: 42px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 34px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .yt-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+
+    .yt-badge {
+      display: inline-block;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .yt-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .yt-card p { font-size: 0.9rem; color: #e2e8f0; margin-bottom: 14px; }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    /* Category Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #eff6ff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+
+    /* Creator Studio (Email Login + Write Blog) */
+    .studio-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 36px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .login-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #f1f5f9;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #1e293b;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .feed-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .post-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .post-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Comments Section at Bottom */
+    .comments-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 36px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .comment-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .comment-email {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      background: #fff;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #15803d;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .grid-3, .form-grid, .feed-list {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="brand">The Info <span>Life Show</span></div>
+      <div class="nav-links">
+        <a href="#sections">Sections</a>
+        <a href="#study">Study Hub</a>
+        <a href="#community-blogs">Write Blog</a>
+        <a href="#youtube">YouTube</a>
+        <a href="#comments-box">Comments</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <h1>The Info Life Show</h1>
+        <p>The Info Life Show is a daily platform for blogs, songs, videos, science and technology, new projects, and celebrating Kannada Janapada culture.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#community-blogs">Login &amp; Write a Blog</a>
+          <a class="btn btn-primary" href="#study">Explore Study Notes</a>
+        </div>
+      </div>
+
+      <div class="yt-card" id="youtube">
+        <span class="yt-badge">YOUTUBE CHANNEL</span>
+        <h3>The Info Life Show</h3>
+        <p>Daily episodes, science &amp; tech breakdowns, study tips, songs, videos, and Kannada Janapada specials.</p>
+        <!-- Apna asli YouTube channel link yahan dalein -->
+        <a class="btn btn-accent" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+          Watch on YouTube
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Core Pillars -->
+    <section id="sections">
+      <h2 class="section-title">Platform Highlights</h2>
+      <p class="section-sub">Daily curated knowledge, culture, creativity, and hands-on building.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">DAILY BLOGS</span>
+          <h3>Life &amp; Daily Insights</h3>
+          <p>Rozana naye thoughts, practical experiences, aur real-life lessons jo aapko aage badhne mein madad karein.</p>
+        </div>
+
+        <div class="card">
+          <span class="tag">KANNADA JANAPADA</span>
+          <h3>Folk Heritage &amp; Roots</h3>
+          <p>Kannada Janapada geete, lok-kathaa, parampara, aur regional art ko respect ke saath preserve aur share karna.</p>
+        </div>
+
+        <div class="card">
+          <span class="tag">SONGS &amp; VIDEOS</span>
+          <h3>Audio, Music &amp; Visuals</h3>
+          <p>Inspiring songs, short videos, aur storytelling clips jo har mood aur theme ke hisaab se tayar kiye gaye hain.</p>
+        </div>
+
+        <div class="card">
+          <span class="tag">SCIENCE &amp; TECH</span>
+          <h3>Modern Tech &amp; Science</h3>
+          <p>Aasan bhasha mein science concepts, AI/tech trends, aur smart tools ki daily updates.</p>
+        </div>
+
+        <div class="card">
+          <span class="tag">NEW PROJECTS</span>
+          <h3>Builds &amp; Experiments</h3>
+          <p>Naye web/tech projects, prototypes, aur step-by-step learning experiments ki complete journey.</p>
+        </div>
+
+        <div class="card" id="study">
+          <span class="tag">STUDY CORNER</span>
+          <h3>Smart Study &amp; Revision</h3>
+          <p>Concept notes, formulas/summaries, exam preparation strategies, aur daily focus routines.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Study Module -->
+    <section class="studio-box">
+      <h2 class="section-title">Study &amp; Learning Desk</h2>
+      <p class="section-sub">Aap yahan apne study topics, notes, ya daily learning targets rakh sakte hain.</p>
+
+      <div class="grid-3" style="margin-bottom: 0;">
+        <div class="card">
+          <span class="tag">CONCEPTS</span>
+          <h3>Clear Basics First</h3>
+          <p>Kisi bhi tough subject ko chhote-chhote points aur real-life examples ke saath samajhne ka tareeka.</p>
+        </div>
+        <div class="card">
+          <span class="tag">PRACTICE</span>
+          <h3>Daily Notes &amp; Q&amp;A</h3>
+          <p>Rozana ke key points, short definitions, aur quick revision checklist.</p>
+        </div>
+        <div class="card">
+          <span class="tag">DISCIPLINE</span>
+          <h3>Focus &amp; Time Plan</h3>
+          <p>Distraction-free study blocks aur consistent daily progress tracking.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Email Login + User Blog Publisher -->
+    <section id="community-blogs" class="studio-box">
+      <h2 class="section-title">Reader Login &amp; Write Your Own Blog</h2>
+      <p class="section-sub">Apne email se login karein aur apna blog post likh kar yahan publish karein.</p>
+
+      <div class="login-bar">
+        <div id="authStatus">
+          <strong>Status:</strong> Logged out — Blog likhne ke liye email se login karein.
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <input type="email" id="loginEmail" placeholder="Enter your email (e.g. name@example.com)" style="width: 240px;" />
+          <button type="button" class="btn btn-primary" id="loginBtn">Login with Email</button>
+          <button type="button" class="btn btn-outline" id="logoutBtn" style="display:none;">Logout</button>
+        </div>
+      </div>
+
+      <form id="blogForm">
+        <div class="form-grid">
+          <div>
+            <label for="blogTitle">Blog Title</label>
+            <input type="text" id="blogTitle" placeholder="Apne blog ka title likhein" required />
+          </div>
+          <div>
+            <label for="blogCategory">Category</label>
+            <select id="blogCategory">
+              <option value="Daily Blog">Daily Blog</option>
+              <option value="Study">Study</option>
+              <option value="Science & Tech">Science &amp; Tech</option>
+              <option value="Kannada Janapada">Kannada Janapada</option>
+              <option value="Songs & Videos">Songs &amp; Videos</option>
+              <option value="New Projects">New Projects</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label for="blogContent">Your Blog Content</label>
+          <textarea id="blogContent" placeholder="Yahan apna poora blog likhein..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-accent">Publish Blog Post</button>
+        <div id="blogStatus" class="status-msg"></div>
+      </form>
+
+      <h3 style="margin-top: 28px; font-size: 1.15rem;">Published Blogs</h3>
+      <div class="feed-list" id="blogFeed"></div>
+    </section>
+
+    <!-- Last Section: Comment Box -->
+    <section id="comments-box" class="comments-section">
+      <h2 class="section-title">Leave a Comment</h2>
+      <p class="section-sub">Aapko yeh platform kaisa laga? Niche apna comment zaroor likhein.</p>
+
+      <form id="commentForm">
+        <div class="form-grid">
+          <div>
+            <label for="commentName">Your Name</label>
+            <input type="text" id="commentName" placeholder="Aapka naam" required />
+          </div>
+          <div>
+            <label for="commentEmail">Your Email</label>
+            <input type="email" id="commentEmail" placeholder="aapka.email@example.com" required />
+          </div>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label for="commentText">Your Comment</label>
+          <textarea id="commentText" placeholder="Apna comment yahan likhein..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Post Comment</button>
+        <div id="commentStatus" class="status-msg"></div>
+      </form>
+
+      <div id="commentsList" style="margin-top: 20px;"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>The Info Life Show</strong> — Blogs, Study, Science &amp; Tech, Songs, Videos, Projects &amp; Kannada Janapada.
+  </footer>
+
+  <script>
+    const USER_KEY = "infolife_logged_email";
+    const BLOGS_KEY = "infolife_user_blogs";
+    const COMMENTS_KEY = "infolife_comments";
+
+    const defaultBlogs = [
+      {
+        title: "Welcome to The Info Life Show",
+        category: "Daily Blog",
+        content: "Daily learning, culture, study tips, aur naye projects ek hi jagah.",
+        author: "rahul@infolifeshow.local",
+        date: "Today"
+      },
+      {
+        title: "Kannada Janapada: Roots & Rhythm",
+        category: "Kannada Janapada",
+        content: "Traditional folk expressions aur regional stories hamari pehchan ko aur gehra banate hain.",
+        author: "janapada@infolifeshow.local",
+        date: "Today"
+      }
+    ];
+
+    const defaultComments = [
+      {
+        name: "Aarav",
+        email: "aarav@example.com",
+        text: "Study aur Kannada Janapada dono sections ka idea bahut acha laga!",
+        date: "Just now"
+      }
+    ];
+
+    function getLoggedEmail() {
+      return localStorage.getItem(USER_KEY) || "";
+    }
+
+    function renderAuth() {
+      const email = getLoggedEmail();
+      const authStatus = document.getElementById("authStatus");
+      const loginInput = document.getElementById("loginEmail");
+      const loginBtn = document.getElementById("loginBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      if (email) {
+        authStatus.innerHTML = `<strong>Logged in as:</strong> ${escapeHtml(email)}`;
+        loginInput.value = email;
+        loginBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+      } else {
+        authStatus.innerHTML = `<strong>Status:</strong> Logged out — Blog likhne ke liye email se login karein.`;
+        loginBtn.style.display = "inline-block";
+        logoutBtn.style.display = "none";
+      }
+    }
+
+    function getBlogs() {
+      const saved = localStorage.getItem(BLOGS_KEY);
+      if (!saved) {
+        localStorage.setItem(BLOGS_KEY, JSON.stringify(defaultBlogs));
+        return defaultBlogs;
+      }
+      return JSON.parse(saved);
+    }
+
+    function renderBlogs() {
+      const blogs = getBlogs();
+      const container = document.getElementById("blogFeed");
+      container.innerHTML = blogs.map(b => `
+        <article class="post-item">
+          <span class="tag">${escapeHtml(b.category)}</span>
+          <h4 style="font-size: 1.05rem; margin-bottom: 6px;">${escapeHtml(b.title)}</h4>
+          <p style="font-size: 0.92rem; color: #334155;">${escapeHtml(b.content)}</p>
+          <div class="post-meta">By ${escapeHtml(b.author)} • ${escapeHtml(b.date)}</div>
+        </article>
+      `).join("");
+    }
+
+    function getComments() {
+      const saved = localStorage.getItem(COMMENTS_KEY);
+      if (!saved) {
+        localStorage.setItem(COMMENTS_KEY, JSON.stringify(defaultComments));
+        return defaultComments;
+      }
+      return JSON.parse(saved);
+    }
+
+    function renderComments() {
+      const comments = getComments();
+      const list = document.getElementById("commentsList");
+      list.innerHTML = comments.map(c => `
+        <div class="comment-card">
+          <div class="comment-author">${escapeHtml(c.name)} <span class="comment-email">(${escapeHtml(c.email)})</span></div>
+          <p style="margin-top: 6px; font-size: 0.93rem;">${escapeHtml(c.text)}</p>
+          <div class="comment-email" style="margin-top: 6px;">${escapeHtml(c.date)}</div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const email = document.getElementById("loginEmail").value.trim();
+      if (!email || !email.includes("@")) {
+        alert("Please enter a valid email address.");
+        return;
+      }
+      localStorage.setItem(USER_KEY, email);
+      renderAuth();
+      document.getElementById("blogStatus").textContent = "Email login successful! Ab aap apna blog post kar sakte hain.";
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(USER_KEY);
+      document.getElementById("loginEmail").value = "";
+      renderAuth();
+      document.getElementById("blogStatus").textContent = "Logged out.";
+    });
+
+    document.getElementById("blogForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = getLoggedEmail();
+      if (!email) {
+        alert("Pehle upar apna email daal kar login karein.");
+        return;
+      }
+
+      const title = document.getElementById("blogTitle").value.trim();
+      const category = document.getElementById("blogCategory").value;
+      const content = document.getElementById("blogContent").value.trim();
+      if (!title || !content) return;
+
+      const blogs = getBlogs();
+      blogs.unshift({
+        title,
+        category,
+        content,
+        author: email,
+        date: new Date().toLocaleDateString()
+      });
+      localStorage.setItem(BLOGS_KEY, JSON.stringify(blogs));
+      renderBlogs();
+
+      e.target.reset();
+      document.getElementById("blogStatus").textContent = "Aapka blog publish ho gaya hai!";
+    });
+
+    document.getElementById("commentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("commentName").value.trim();
+      const email = document.getElementById("commentEmail").value.trim();
+      const text = document.getElementById("commentText").value.trim();
+      if (!name || !email || !text) return;
+
+      const comments = getComments();
+      comments.unshift({
+        name,
+        email,
+        text,
+        date: new Date().toLocaleString()
+      });
+      localStorage.setItem(COMMENTS_KEY, JSON.stringify(comments));
+      renderComments();
+
+      e.target.reset();
+      document.getElementById("commentStatus").textContent = "Aapka comment post ho gaya hai!";
+    });
+
+    renderAuth();
+    renderBlogs();
+    renderComments();
+  </script>
+</body>
+</html>
