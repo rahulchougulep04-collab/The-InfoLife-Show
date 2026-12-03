@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Info Life Show — Firebase Social, Study &amp; Reels</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --border: #dbdbdb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --ig-grad: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --blue: #0095f6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 70px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      background: var(--ig-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .yt-pill {
+      background: #ff0000;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .stories {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .story {
+      flex: 0 0 auto;
+      text-align: center;
+      width: 72px;
+      cursor: pointer;
+    }
+
+    .story-ring {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 5px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: var(--ig-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.75rem;
+    }
+
+    .story span {
+      display: block;
+      font-size: 0.72rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel h2 { font-size: 1.05rem; margin-bottom: 4px; }
+    .sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    textarea { min-height: 82px; resize: vertical; }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-grad { background: var(--ig-grad); color: #fff; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-light { background: #efefef; color: #0f172a; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .media-box {
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8fafc;
+      margin-bottom: 10px;
+    }
+
+    video.preview, video.reel-media, img.reel-media {
+      width: 100%;
+      max-height: 440px;
+      border-radius: 8px;
+      background: #000;
+      display: block;
+      margin-top: 8px;
+    }
+
+    .post {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .post-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--ig-grad);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .blog-body {
+      padding: 14px;
+      background: #f8fafc;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 14px;
+      padding: 10px 14px 6px;
+    }
+
+    .action-btn {
+      background: none;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .post-caption { padding: 0 14px 10px; font-size: 0.92rem; }
+    .post-time { padding: 0 14px 12px; font-size: 0.74rem; color: var(--muted); }
+
+    .msg { margin-top: 8px; font-size: 0.84rem; font-weight: 600; color: #15803d; }
+    .err { color: #dc2626; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      z-index: 50;
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">The Info Life Show</div>
+      <a class="yt-pill" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stories" id="highlights">
+      <div class="story" onclick="window.setCategoryFilter('ALL')"><div class="story-ring"><div class="story-inner">ALL</div></div><span>All Feed</span></div>
+      <div class="story" onclick="window.setCategoryFilter('Study')"><div class="story-ring"><div class="story-inner">STD</div></div><span>Study</span></div>
+      <div class="story" onclick="window.setCategoryFilter('Daily Blog')"><div class="story-ring"><div class="story-inner">BLG</div></div><span>Blogs</span></div>
+      <div class="story" onclick="window.setCategoryFilter('Kannada Janapada')"><div class="story-ring"><div class="story-inner">KJ</div></div><span>Janapada</span></div>
+      <div class="story" onclick="window.setCategoryFilter('Science & Tech')"><div class="story-ring"><div class="story-inner">SCI</div></div><span>Sci &amp; Tech</span></div>
+      <div class="story" onclick="window.setCategoryFilter('Songs & Videos')"><div class="story-ring"><div class="story-inner">VID</div></div><span>Songs/Vid</span></div>
+      <div class="story" onclick="window.setCategoryFilter('New Projects')"><div class="story-ring"><div class="story-inner">PRJ</div></div><span>Projects</span></div>
+    </section>
+
+    <section class="panel" id="create-box">
+      <h2>Account Login &amp; Creator Studio</h2>
+      <p class="sub" id="authStatus">Email aur Password se Login/Register karein. User ki permission se Gallery file ya Camera se Reel upload hogi.</p>
+
+      <div id="authFormBox">
+        <div class="row">
+          <input type="email" id="authEmail" placeholder="Email address" style="flex:1; min-width:180px;" />
+          <input type="password" id="authPass" placeholder="Password (min 6 chars)" style="flex:1; min-width:160px;" />
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-blue" id="loginEmailBtn">Login</button>
+          <button type="button" class="btn btn-light" id="signupEmailBtn">Create Account</button>
+        </div>
+      </div>
+
+      <div id="loggedInBox" style="display:none; margin-bottom:12px;">
+        <button type="button" class="btn btn-light" id="logoutBtn">Logout</button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabBlog" onclick="window.switchPostMode('blog')">Write Blog</button>
+        <button type="button" class="tab-btn" id="tabReel" onclick="window.switchPostMode('reel')">Upload Reel / Video</button>
+      </div>
+
+      <form id="postForm">
+        <div class="row">
+          <input type="text" id="postTitle" placeholder="Post / Reel Title" required />
+          <select id="postCategory">
+            <option value="Daily Blog">Daily Blog</option>
+            <option value="Study">Study</option>
+            <option value="Science & Tech">Science &amp; Tech</option>
+            <option value="Kannada Janapada">Kannada Janapada</option>
+            <option value="Songs & Videos">Songs &amp; Videos</option>
+            <option value="New Projects">New Projects</option>
+          </select>
+        </div>
+
+        <div id="mediaPicker" class="media-box" style="display:none;">
+          <p style="font-size:0.82rem; font-weight:700; margin-bottom:8px;">
+            1. Gallery / Files se chunein (user selection se):
+          </p>
+          <input type="file" id="galleryFile" accept="video/*,image/*" />
+
+          <p style="font-size:0.82rem; font-weight:700; margin:12px 0 6px;">
+            2. Ya Camera permission dekar Reel record karein:
+          </p>
+          <div class="row">
+            <button type="button" class="btn btn-dark" id="openCamBtn">Allow Camera &amp; Start</button>
+            <button type="button" class="btn btn-blue" id="recBtn" disabled>Start Recording</button>
+            <button type="button" class="btn btn-light" id="stopRecBtn" disabled>Stop &amp; Use Reel</button>
+          </div>
+          <video id="camPreview" class="preview" autoplay muted playsinline style="display:none;"></video>
+          <div id="mediaChosenNote" style="font-size:0.8rem; color:#334155; margin-top:6px;"></div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <textarea id="postCaption" placeholder="Blog content ya Reel caption likhein..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-grad" style="width:100%;">Publish to Firebase Feed</button>
+        <div id="postMsg" class="msg"></div>
+      </form>
+    </section>
+
+    <section id="feedList"></section>
+
+    <section class="panel" id="comments-box">
+      <h2>Visitor Comments</h2>
+      <p class="sub">Apna comment likhein (Firebase Firestore me save hoga).</p>
+      <form id="commentForm">
+        <div class="row">
+          <input type="text" id="cName" placeholder="Your Name" required style="flex:1;" />
+          <input type="email" id="cEmail" placeholder="Your Email" required style="flex:1;" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <textarea id="cText" placeholder="Apna comment yahan likhein..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-blue">Post Comment</button>
+        <div id="cMsg" class="msg"></div>
+      </form>
+      <div id="commentsList" style="margin-top:12px;"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="#highlights">Feed</a>
+    <a href="#create-box">+ Post/Reel</a>
+    <a href="#comments-box">Comments</a>
+    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+  </nav>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      updateDoc,
+      doc,
+      increment,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getStorage,
+      ref,
+      uploadBytes,
+      getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAXArrdz2gEJtvJ-ua1KgL5lL7K27SfJI8",
+      authDomain: "the-infolife-show.firebaseapp.com",
+      projectId: "the-infolife-show",
+      storageBucket: "the-infolife-show.firebasestorage.app",
+      messagingSenderId: "865109314197",
+      appId: "1:865109314197:web:f26516fff1482af07d299c",
+      measurementId: "G-RDMLPK48WR"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    let mode = "blog";
+    let categoryFilter = "ALL";
+    let currentUser = null;
+    let selectedMediaBlob = null;
+    let selectedMediaMime = "";
+    let mediaStream = null;
+    let recorder = null;
+    let chunks = [];
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[m]));
+    }
+
+    window.switchPostMode = (m) => {
+      mode = m;
+      document.getElementById("tabBlog").classList.toggle("active", m === "blog");
+      document.getElementById("tabReel").classList.toggle("active", m === "reel");
+      document.getElementById("mediaPicker").style.display = m === "reel" ? "block" : "none";
+      if (m !== "reel") stopCameraStream();
+    };
+
+    window.setCategoryFilter = (cat) => {
+      categoryFilter = cat;
+      loadPosts();
+    };
+
+    function stopCameraStream() {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(t => t.stop());
+        mediaStream = null;
+      }
+      const cam = document.getElementById("camPreview");
+      cam.style.display = "none";
+      cam.srcObject = null;
+      document.getElementById("recBtn").disabled = true;
+      document.getElementById("stopRecBtn").disabled = true;
+    }
+
+    document.getElementById("galleryFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      stopCameraStream();
+      selectedMediaBlob = file;
+      selectedMediaMime = file.type;
+      document.getElementById("mediaChosenNote").textContent = `Selected from Gallery/File: ${file.name}`;
+    });
+
+    document.getElementById("openCamBtn").addEventListener("click", async () => {
+      try {
+        stopCameraStream();
+        mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        const cam = document.getElementById("camPreview");
+        cam.srcObject = mediaStream;
+        cam.style.display = "block";
+        document.getElementById("recBtn").disabled = false;
+        document.getElementById("mediaChosenNote").textContent = "Camera permission granted. 'Start Recording' dabaa kar reel record karein.";
+      } catch (err) {
+        document.getElementById("mediaChosenNote").innerHTML = `<span class="err">Camera access denied/unavailable: ${esc(err.message)}</span>`;
+      }
+    });
+
+    document.getElementById("recBtn").addEventListener("click", () => {
+      if (!mediaStream) return;
+      chunks = [];
+      recorder = new MediaRecorder(mediaStream);
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        selectedMediaBlob = new Blob(chunks, { type: "video/webm" });
+        selectedMediaMime = "video/webm";
+        document.getElementById("mediaChosenNote").textContent = "Recorded video ready to upload!";
+      };
+      recorder.start();
+      document.getElementById("recBtn").disabled = true;
+      document.getElementById("stopRecBtn").disabled = false;
+      document.getElementById("mediaChosenNote").textContent = "Recording chal rahi hai...";
+    });
+
+    document.getElementById("stopRecBtn").addEventListener("click", () => {
+      if (recorder && recorder.state !== "inactive") recorder.stop();
+      document.getElementById("stopRecBtn").disabled = true;
+      document.getElementById("recBtn").disabled = false;
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const statusEl = document.getElementById("authStatus");
+      const authBox = document.getElementById("authFormBox");
+      const loggedBox = document.getElementById("loggedInBox");
+
+      if (user) {
+        statusEl.innerHTML = `<strong>Logged in:</strong> ${esc(user.email)}`;
+        authBox.style.display = "none";
+        loggedBox.style.display = "block";
+        try {
+          await addDoc(collection(db, "login_logs"), {
+            uid: user.uid,
+            email: user.email,
+            loggedInAt: serverTimestamp()
+          });
+        } catch (_) {}
+      } else {
+        statusEl.textContent = "Email aur Password se Login/Register karein taaki aap Blog ya Reel publish kar sakein.";
+        authBox.style.display = "block";
+        loggedBox.style.display = "none";
+      }
+    });
+
+    document.getElementById("loginEmailBtn").addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        alert("Login error: " + e.message);
+      }
+    });
+
+    document.getElementById("signupEmailBtn").addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        alert("Signup error: " + e.message);
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    document.getElementById("postForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        alert("Pehle login karein.");
+        return;
+      }
+
+      const title = document.getElementById("postTitle").value.trim();
+      const category = document.getElementById("postCategory").value;
+      const caption = document.getElementById("postCaption").value.trim();
+      const msgEl = document.getElementById("postMsg");
+      msgEl.textContent = "Uploading...";
+
+      try {
+        let mediaUrl = "";
+        let mediaKind = "";
+
+        if (mode === "reel" && selectedMediaBlob) {
+          const ext = selectedMediaMime.includes("image") ? "jpg" : "webm";
+          const fileRef = ref(storage, `reels/${currentUser.uid}/${Date.now()}.${ext}`);
+          await uploadBytes(fileRef, selectedMediaBlob);
+          mediaUrl = await getDownloadURL(fileRef);
+          mediaKind = selectedMediaMime.startsWith("image/") ? "image" : "video";
+        }
+
+        await addDoc(collection(db, "posts"), {
+          type: mode,
+          title,
+          category,
+          caption,
+          mediaUrl,
+          mediaKind,
+          authorEmail: currentUser.email,
+          authorUid: currentUser.uid,
+          likes: 0,
+          createdAt: serverTimestamp()
+        });
+
+        selectedMediaBlob = null;
+        selectedMediaMime = "";
+        document.getElementById("mediaChosenNote").textContent = "";
+        stopCameraStream();
+        e.target.reset();
+        msgEl.textContent = "Firebase me publish ho gaya!";
+      } catch (err) {
+        msgEl.innerHTML = `<span class="err">Error: ${esc(err.message)}</span>`;
+      }
+    });
+
+    window.likeFirebasePost = async (id) => {
+      await updateDoc(doc(db, "posts", id), { likes: increment(1) });
+    };
+
+    function loadPosts() {
+      const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snap) => {
+        const listEl = document.getElementById("feedList");
+        const items = [];
+        snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+        const filtered = categoryFilter === "ALL" ? items : items.filter(x => x.category === categoryFilter);
+
+        listEl.innerHTML = filtered.map(p => {
+          const init = esc((p.authorEmail || "U")[0].toUpperCase());
+          let mediaHtml = `<div class="blog-body"><h3 style="margin-bottom:6px;">${esc(p.title)}</h3><p style="font-size:0.92rem;">${esc(p.caption)}</p></div>`;
+          if (p.type === "reel" && p.mediaUrl) {
+            mediaHtml = p.mediaKind === "image"
+              ? `<img class="reel-media" src="${esc(p.mediaUrl)}" alt="${esc(p.title)}" />`
+              : `<video class="reel-media" src="${esc(p.mediaUrl)}" controls playsinline></video>`;
+          }
+          return `
+            <article class="post">
+              <div class="post-head">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <div class="avatar">${init}</div>
+                  <div>
+                    <div style="font-weight:700; font-size:0.88rem;">${esc(p.authorEmail)}</div>
+                    <div style="font-size:0.74rem; color:#64748b;">${esc(p.title)}</div>
+                  </div>
+                </div>
+                <span class="badge">${esc(p.category)}</span>
+              </div>
+              ${mediaHtml}
+              <div class="post-actions">
+                <button class="action-btn" onclick="window.likeFirebasePost('${p.id}')">Like (${p.likes || 0})</button>
+                <a class="action-btn" href="#comments-box" style="text-decoration:none; color:#0f172a;">Comment</a>
+              </div>
+              ${p.type === "reel" ? `<div class="post-caption"><strong>${esc(p.authorEmail)}</strong> ${esc(p.caption)}</div>` : ""}
+              <div class="post-time">Shared via Firebase</div>
+            </article>
+          `;
+        }).join("");
+      });
+    }
+
+    document.getElementById("commentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+      const text = document.getElementById("cText").value.trim();
+      await addDoc(collection(db, "comments"), { name, email, text, createdAt: serverTimestamp() });
+      e.target.reset();
+      document.getElementById("cMsg").textContent = "Comment save ho gaya!";
+    });
+
+    onSnapshot(query(collection(db, "comments"), orderBy("createdAt", "desc")), (snap) => {
+      const box = document.getElementById("commentsList");
+      const rows = [];
+      snap.forEach(d => rows.push(d.data()));
+      box.innerHTML = rows.map(c => `
+        <div style="border-top:1px solid #e2e8f0; padding:10px 0;">
+          <div style="font-weight:700; font-size:0.88rem;">${esc(c.name)} <span style="font-weight:400; color:#64748b;">(${esc(c.email)})</span></div>
+          <div style="font-size:0.9rem; margin-top:4px;">${esc(c.text)}</div>
+        </div>
+      `).join("");
+    });
+
+    loadPosts();
+  </script>
+</body>
+</html>
